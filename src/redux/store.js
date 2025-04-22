@@ -1,11 +1,14 @@
-// src/redux/store.js
 import { configureStore } from '@reduxjs/toolkit'
-import movieReducer from './movieSlice'
 import favoritesReducer from './favouritesSlice'
+import movieReducer from './movieSlice'
 
-export const store = configureStore({
+const store = configureStore({
   reducer: {
-    movies: movieReducer,
     favorites: favoritesReducer,
+    movies: movieReducer
   },
 })
+
+
+
+export default store

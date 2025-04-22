@@ -1,9 +1,19 @@
 import React from 'react'
 import { useSelector } from 'react-redux'
 import MovieCard from '../components/MovieCard'
+import { useEffect } from 'react'
 
 const Favorites = () => {
   const favorites = useSelector((state) => state.favorites)
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('favorites', JSON.stringify(favorites));
+    } catch (e) {
+      console.error('Could not save favorites to localStorage:', e);
+    }
+  }, [favorites]); 
+
 
   return (
     <div className="p-4">
